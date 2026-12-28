@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals · Acme Spend</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e3e6eb;
+  --border-strong: #cfd4dc;
+  --text: #17202e;
+  --muted: #5b6676;
+  --accent: #0f6e63;
+  --accent-dark: #0b574e;
+  --accent-soft: #e4f3f0;
+  --green: #17693d;
+  --green-soft: #e3f5ea;
+  --amber: #8a5300;
+  --amber-soft: #fdf1d8;
+  --red: #b3261e;
+  --red-soft: #fce9e7;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(23, 32, 46, .05);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Shell */
+.app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 18px 12px; display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; padding: 0 8px 20px; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 700; }
+.nav { display: grid; gap: 2px; }
+.nav a {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+  color: var(--muted); text-decoration: none; font-weight: 500;
+}
+.nav a:hover { background: var(--bg); color: var(--text); }
+.nav a[aria-current] { background: var(--accent-soft); color: var(--accent-dark); }
+.nav .count { margin-left: auto; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 1px 8px; }
+.user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 8px 0; border-top: 1px solid var(--border); }
+.user strong { display: block; font-weight: 600; }
+.user span { color: var(--muted); font-size: 12.5px; }
+.menu-btn { display: none; }
+
+main { padding: 28px 32px 90px; max-width: 1320px; width: 100%; margin: 0 auto; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+h1 { font-size: 24px; line-height: 1.25; letter-spacing: -.01em; }
+.page-head p { color: var(--muted); margin-top: 3px; }
+.head-actions { display: flex; gap: 8px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface); font-weight: 550; white-space: nowrap;
+}
+.btn:hover { background: var(--bg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.danger { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.danger:hover { background: #931d16; }
+.btn.small { min-height: 32px; padding: 0 11px; font-size: 13px; }
+.btn.approve { color: var(--green); }
+.btn.approve:hover { background: var(--green-soft); border-color: var(--green); }
+.btn.reject { color: var(--red); }
+.btn.reject:hover { background: var(--red-soft); border-color: var(--red); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.icon-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; border: 0; background: none; border-radius: 8px; color: var(--muted); }
+.icon-btn:hover { background: var(--bg); color: var(--text); }
+
+/* Summary */
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow); }
+.stat dt { color: var(--muted); font-weight: 500; }
+.stat dd { margin: 0; }
+.stat .value { font-size: 23px; font-weight: 650; letter-spacing: -.015em; font-variant-numeric: tabular-nums; margin-top: 3px; }
+.stat .sub { color: var(--muted); font-size: 13px; }
+
+/* List */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tabs { display: flex; gap: 4px; padding: 0 14px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 13px 10px 11px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 550; white-space: nowrap; }
+.tabs button:focus-visible { outline-offset: -3px; }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-pressed="true"] { color: var(--accent-dark); border-bottom-color: var(--accent); }
+.tabs span { font-size: 12px; background: var(--bg); color: var(--muted); border-radius: 99px; padding: 1px 7px; margin-left: 4px; }
+.filters { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.search { position: relative; flex: 1; max-width: 380px; }
+.search svg { position: absolute; left: 11px; top: 10px; color: var(--muted); pointer-events: none; }
+.search input { padding-left: 37px; }
+.field-input { width: 100%; min-height: 38px; border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 11px; background: var(--surface); }
+.filters select { width: auto; }
+.result-count { margin-left: auto; align-self: center; color: var(--muted); font-size: 13px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12.5px; font-weight: 550; color: var(--muted); background: #fafbfc; border-bottom: 1px solid var(--border); padding: 9px 12px; white-space: nowrap; }
+th button { border: 0; background: none; padding: 0; font-weight: inherit; color: inherit; }
+th button:hover { color: var(--text); }
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafbfc; }
+tbody tr.selected { background: var(--accent-soft); }
+th:first-child, td:first-child { padding-left: 18px; width: 46px; }
+input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); margin: 0; display: block; cursor: pointer; }
+.person { display: flex; align-items: center; gap: 10px; font-weight: 550; white-space: nowrap; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e6eaf0; color: #3c4858; font-size: 11.5px; font-weight: 650; flex: none; }
+.desc-btn { border: 0; background: none; padding: 0; text-align: left; overflow-wrap: anywhere; }
+.desc-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num { font-weight: 600; white-space: nowrap; }
+.c-cat, .c-date { color: var(--muted); white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; border-radius: 99px; padding: 3px 10px; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.Pending { color: var(--amber); background: var(--amber-soft); }
+.badge.Approved { color: var(--green); background: var(--green-soft); }
+.badge.Rejected { color: var(--red); background: var(--red-soft); }
+.actions { display: flex; gap: 6px; justify-content: flex-end; }
+.empty { text-align: center; padding: 56px 20px; }
+.empty p { color: var(--muted); margin: 4px 0 14px; }
+
+/* Bulk bar */
+.bulk {
+  position: fixed; bottom: 20px; left: calc(50% + 116px); transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 18px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 10px 30px rgba(23, 32, 46, .18);
+}
+.bulk-text { margin-right: 10px; white-space: nowrap; }
+.bulk-text span { color: var(--muted); }
+
+/* Dialogs */
+dialog { border: 0; padding: 0; color: inherit; background: var(--surface); box-shadow: 0 20px 60px rgba(23, 32, 46, .25); }
+dialog::backdrop { background: rgba(23, 32, 46, .42); }
+dialog.modal { width: min(480px, calc(100vw - 32px)); border-radius: 14px; }
+dialog.drawer { margin: 0 0 0 auto; width: min(440px, 100vw); height: 100dvh; max-height: none; max-width: none; }
+.drawer-inner { display: flex; flex-direction: column; min-height: 100%; }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.dlg-head h2 { font-size: 17px; }
+.dlg-body { padding: 20px 22px; display: grid; gap: 16px; align-content: start; }
+.dlg-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--border); }
+.drawer .dlg-body { flex: 1; }
+.drawer .dlg-foot .btn { flex: 1; }
+.label { display: grid; gap: 5px; font-weight: 550; }
+.label small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.big-amount { font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+.facts { display: grid; grid-template-columns: 110px 1fr; gap: 12px; margin: 0; padding-top: 16px; border-top: 1px solid var(--border); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.toast {
+  position: fixed; top: 20px; right: 20px; z-index: 20; display: flex; align-items: center; gap: 14px;
+  background: var(--text); color: #fff; border-radius: 10px; padding: 11px 16px; box-shadow: 0 10px 30px rgba(23, 32, 46, .25); max-width: calc(100vw - 32px);
+}
+.toast button { border: 0; background: none; color: #8fe0d3; font-weight: 650; padding: 4px; }
+
+@media (max-width: 1180px) {
+  .c-cat { display: none; }
+}
+@media (max-width: 860px) {
+  .app { display: block; }
+  .sidebar { position: sticky; z-index: 6; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 10px 16px; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .brand { padding: 0; }
+  .menu-btn { display: inline-grid; margin-left: auto; width: 40px; height: 40px; }
+  .nav, .user { display: none; width: 100%; }
+  .sidebar.open .nav { display: grid; margin-top: 10px; }
+  .sidebar.open .user { display: flex; margin-top: 10px; }
+  main { padding: 20px 16px 130px; }
+  .page-head { flex-direction: column; }
+  .head-actions { width: 100%; }
+  .head-actions .btn { flex: 1; min-height: 42px; }
+  .summary { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 12px 14px; }
+  .stat .value { font-size: 19px; }
+  .filters { flex-wrap: wrap; }
+  .search { flex: 1 0 100%; max-width: none; }
+  .search input, .filters select { min-height: 42px; font-size: 16px; }
+  .search svg { top: 12px; }
+  .filters select { flex: 1; min-width: 0; }
+  .result-count { display: none; }
+
+  table, tbody { display: block; }
+  thead { display: none; }
+  tbody tr {
+    display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 5px 8px; padding: 14px;
+    grid-template-areas: "sel emp amt" ". desc desc" ". date status" ". act act";
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child { border-bottom: 0; }
+  td, td:first-child { display: block; padding: 0; border: 0; width: auto; }
+  td.c-cat { display: none; }
+  .c-sel { grid-area: sel; align-self: center; }
+  .c-emp { grid-area: emp; }
+  .c-emp .avatar { display: none; }
+  .c-amt { grid-area: amt; }
+  .c-desc { grid-area: desc; }
+  .c-date { grid-area: date; align-self: center; }
+  .c-status { grid-area: status; }
+  .c-act { grid-area: act; }
+  .actions { margin-top: 7px; justify-content: stretch; }
+  .actions .btn { flex: 1; min-height: 40px; }
+  .actions .icon-btn { display: none; }
+  tr:not([data-pending]) .c-act { display: none; }
+
+  .bulk { left: 16px; right: 16px; bottom: 16px; transform: none; flex-wrap: wrap; padding: 12px; }
+  .bulk-text { flex: 1 0 100%; margin: 0; }
+  .bulk .btn { flex: 1; min-height: 40px; }
+  dialog .field-input { font-size: 16px; min-height: 42px; }
+  .toast { top: auto; bottom: 16px; left: 16px; right: 16px; justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3zM9 8h6M9 12h6"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M9 16v-4M14 16V8M19 16v-6"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11L12 15.5 16.500 11M4 20h16"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">A</span>Acme Spend</div>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#menu"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#approvals" aria-current="page"><svg class="i"><use href="#check"/></svg>Approvals<span class="count" id="navCount"></span></a>
+      <a href="#expenses" data-stub><svg class="i"><use href="#receipt"/></svg>My expenses</a>
+      <a href="#team" data-stub><svg class="i"><use href="#team"/></svg>Team</a>
+      <a href="#reports" data-stub><svg class="i"><use href="#chart"/></svg>Reports</a>
+      <a href="#settings" data-stub><svg class="i"><use href="#sliders"/></svg>Settings</a>
+    </nav>
+    <div class="user">
+      <span class="avatar" aria-hidden="true">M</span>
+      <div><strong>Maya</strong><span>Pinecrest Outdoor Co.</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Expense approvals</h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="head-actions">
+        <button class="btn" id="exportBtn"><svg class="i"><use href="#download"/></svg>Export CSV</button>
+        <button class="btn primary" id="newBtn"><svg class="i"><use href="#plus"/></svg>New request</button>
+      </div>
+    </div>
+
+    <dl class="summary" id="summary"></dl>
+
+    <section class="panel" aria-label="Expense requests">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div>
+      <div class="filters">
+        <div class="search">
+          <svg class="i"><use href="#search"/></svg>
+          <input class="field-input" type="search" id="search" placeholder="Search employee or description" aria-label="Search requests">
+        </div>
+        <select class="field-input" id="category" aria-label="Category"><option value="">All categories</option></select>
+        <select class="field-input" id="employee" aria-label="Employee"><option value="">All employees</option></select>
+        <span class="result-count" id="resultCount" role="status"></span>
+      </div>
+      <table id="table">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll" aria-label="Select all requests shown"></th>
+            <th>Employee</th>
+            <th>Description</th>
+            <th class="c-cat">Category</th>
+            <th data-sort="submitted"><button>Submitted <span></span></button></th>
+            <th class="num" data-sort="amount"><button>Amount <span></span></button></th>
+            <th>Status</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>
+        <strong>No requests match</strong>
+        <p>Try a different search or clear the filters.</p>
+        <button class="btn" id="clearFilters">Clear filters</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bulk" id="bulk" role="region" aria-label="Bulk actions" hidden>
+  <div class="bulk-text" id="bulkText"></div>
+  <button class="btn small primary" id="bulkApprove"></button>
+  <button class="btn small reject" id="bulkReject"></button>
+  <button class="btn small" id="bulkExport">Export</button>
+  <button class="btn small" id="bulkClear">Clear</button>
+</div>
+
+<dialog class="drawer" id="viewDialog" aria-labelledby="viewTitle">
+  <div class="drawer-inner">
+    <div class="dlg-head"><h2 id="viewTitle">Request details</h2><button class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+    <div class="dlg-body" id="viewBody"></div>
+    <div class="dlg-foot" id="viewFoot">
+      <button class="btn reject" id="viewReject">Reject</button>
+      <button class="btn primary" id="viewApprove">Approve</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="rejectDialog" aria-labelledby="rejectTitle">
+  <form id="rejectForm">
+    <div class="dlg-head"><h2 id="rejectTitle"></h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+    <div class="dlg-body">
+      <p id="rejectText"></p>
+      <label class="label">Reason (optional)
+        <textarea class="field-input" id="rejectReason" rows="3" placeholder="e.g. Please attach an itemized receipt"></textarea>
+      </label>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn danger" id="rejectSubmit">Reject</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="newDialog" aria-labelledby="newTitle">
+  <form id="newForm">
+    <div class="dlg-head"><h2 id="newTitle">New request</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+    <div class="dlg-body">
+      <label class="label">Employee
+        <input class="field-input" name="employee" list="people" required maxlength="80" autocomplete="off">
+        <datalist id="people"></datalist>
+      </label>
+      <label class="label">Description
+        <input class="field-input" name="description" required maxlength="140" placeholder="What was it for?" autocomplete="off">
+      </label>
+      <div class="two">
+        <label class="label">Category
+          <select class="field-input" name="category" required id="newCategory"><option value="">Choose…</option></select>
+        </label>
+        <label class="label">Amount (USD)
+          <input class="field-input" name="amount" type="number" min="0.01" max="1000000" step="0.01" required inputmode="decimal" placeholder="0.00">
+        </label>
+      </div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Add request</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+
+<script>
+const CATEGORIES = ['Travel', 'Meals', 'Software', 'Training', 'Equipment'];
+let requests = [
+  ['Priya Raman', 'Flight SEA → DEN, regional sales summit', 'Travel', 1248.60, '2026-11-21T09:42:17Z', 'Pending'],
+  ['Tomás Herrera', 'Client dinner, Alder & Pine (4 guests)', 'Meals', 326.40, '2026-11-20T21:15:03Z', 'Pending'],
+  ['Jun Watanabe', 'Figma Professional, annual seat', 'Software', 180.00, '2026-11-20T14:08:51Z', 'Pending'],
+  ['Amara Nwosu', 'Wilderness First Responder recertification', 'Training', 2310.00, '2026-11-19T16:30:00Z', 'Pending'],
+  ['Ellis Brandt', 'Rideshare, airport → hotel', 'Travel', 47.93, '2026-11-18T23:51:44Z', 'Pending'],
+  ['Sofia Lindqvist', '27" monitor for home office', 'Equipment', 412.00, '2026-11-17T10:12:29Z', 'Approved'],
+  ['Dev Malhotra', 'Hotel, 2 nights, Boulder trade show', 'Travel', 538.22, '2026-11-15T08:03:12Z', 'Approved'],
+  ['Hannah Cole', 'Team lunch (no itemized receipt)', 'Meals', 214.75, '2026-11-14T13:27:40Z', 'Rejected'],
+].map(([employee, description, category, amount, submitted, status], i) =>
+  ({ id: i + 1, employee, description, category, amount, submitted, status, reason: '' }));
+
+const state = { status: 'All', search: '', category: '', employee: '', sort: 'submitted', dir: -1, selected: new Set() };
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const shortDate = s => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const longDate = s => new Date(s).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const initials = name => name.trim().split(/\s+/).map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+const plural = n => `${n} request${n === 1 ? '' : 's'}`;
+const sum = list => list.reduce((t, r) => t + r.amount, 0);
+const byStatus = s => requests.filter(r => r.status === s);
+const find = id => requests.find(r => r.id === id);
+
+function matches(ignoreStatus) {
+  const q = state.search.trim().toLowerCase();
+  return requests.filter(r =>
+    (ignoreStatus || state.status === 'All' || r.status === state.status) &&
+    (!state.category || r.category === state.category) &&
+    (!state.employee || r.employee === state.employee) &&
+    (!q || `${r.employee} ${r.description} ${r.category}`.toLowerCase().includes(q)));
+}
+function visible() {
+  const key = state.sort;
+  return matches().sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0) * state.dir);
+}
+const selectedList = () => visible().filter(r => state.selected.has(r.id));
+
+function render() {
+  const focusId = document.activeElement && document.activeElement.id;
+  const list = visible();
+  const shown = new Set(list.map(r => r.id));
+  state.selected.forEach(id => shown.has(id) || state.selected.delete(id));
+
+  // Summary
+  const pending = byStatus('Pending'), approved = byStatus('Approved'), rejected = byStatus('Rejected');
+  $('summary').innerHTML = [
+    ['Waiting on you', pending], ['Approved', approved], ['Rejected', rejected], ['Total requested', requests],
+  ].map(([label, items]) => `<div class="stat"><dt>${label}</dt><dd class="value">${money(sum(items))}</dd><dd class="sub">${plural(items.length)}</dd></div>`).join('');
+  $('navCount').textContent = pending.length;
+  $('navCount').hidden = !pending.length;
+  $('subtitle').textContent = pending.length
+    ? `${plural(pending.length)} from your team ${pending.length === 1 ? 'needs' : 'need'} a decision.`
+    : 'You’re all caught up.';
+
+  // Tabs count what the other filters leave
+  const pool = matches(true);
+  $('tabs').innerHTML = ['All', 'Pending', 'Approved', 'Rejected'].map(s =>
+    `<button id="tab-${s}" data-status="${s}" aria-pressed="${state.status === s}">${s}<span>${s === 'All' ? pool.length : pool.filter(r => r.status === s).length}</span></button>`).join('');
+
+  const people = [...new Set(requests.map(r => r.employee))].sort((a, b) => a.localeCompare(b));
+  $('employee').innerHTML = '<option value="">All employees</option>' + people.map(p => `<option>${esc(p)}</option>`).join('');
+  $('employee').value = state.employee;
+  $('people').innerHTML = people.map(p => `<option value="${esc(p)}">`).join('');
+
+  // Rows
+  $('rows').innerHTML = list.map(r => {
+    const on = state.selected.has(r.id), who = esc(r.employee);
+    return `<tr data-id="${r.id}" class="${on ? 'selected' : ''}" ${r.status === 'Pending' ? 'data-pending' : ''}>
+      <td class="c-sel"><input type="checkbox" id="sel-${r.id}" ${on ? 'checked' : ''} aria-label="Select ${who}, ${money(r.amount)}"></td>
+      <td class="c-emp"><div class="person"><span class="avatar" aria-hidden="true">${esc(initials(r.employee))}</span>${who}</div></td>
+      <td class="c-desc"><button class="desc-btn" id="view-${r.id}" data-act="view">${esc(r.description)}</button></td>
+      <td class="c-cat">${esc(r.category)}</td>
+      <td class="c-date">${shortDate(r.submitted)}</td>
+      <td class="c-amt num">${money(r.amount)}</td>
+      <td class="c-status"><span class="badge ${r.status}">${r.status}</span></td>
+      <td class="c-act"><div class="actions">${r.status === 'Pending' ? `
+        <button class="btn small approve" data-act="approve" aria-label="Approve ${who}, ${money(r.amount)}">Approve</button>
+        <button class="btn small reject" data-act="reject" aria-label="Reject ${who}, ${money(r.amount)}">Reject</button>` : ''}
+        <button class="icon-btn" data-act="view" aria-label="View ${who}, ${money(r.amount)}" title="View details"><svg class="i"><use href="#eye"/></svg></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  $('table').hidden = !list.length;
+  $('empty').hidden = !!list.length;
+  $('resultCount').textContent = `${plural(list.length)} · ${money(sum(list))}`;
+  document.querySelectorAll('th[data-sort]').forEach(th => {
+    const active = th.dataset.sort === state.sort;
+    th.querySelector('span').textContent = active ? (state.dir < 0 ? '↓' : '↑') : '';
+    active ? th.setAttribute('aria-sort', state.dir < 0 ? 'descending' : 'ascending') : th.removeAttribute('aria-sort');
+  });
+  renderSelection();
+  if (focusId && document.activeElement === document.body && $(focusId)) $(focusId).focus();
+}
+
+function renderSelection() {
+  const list = visible(), chosen = selectedList(), pending = chosen.filter(r => r.status === 'Pending');
+  $('selectAll').checked = list.length > 0 && chosen.length === list.length;
+  $('selectAll').indeterminate = chosen.length > 0 && chosen.length < list.length;
+  $('bulk').hidden = !chosen.length;
+  $('bulkText').innerHTML = `<strong>${chosen.length} selected</strong> <span>· ${money(sum(chosen))}</span>`;
+  $('bulkApprove').textContent = `Approve ${pending.length || ''}`;
+  $('bulkReject').textContent = `Reject ${pending.length || ''}`;
+  $('bulkApprove').disabled = $('bulkReject').disabled = !pending.length;
+}
+
+// Decisions
+let undo = null, toastTimer;
+function toast(text, onUndo) {
+  undo = onUndo || null;
+  $('toastText').textContent = text;
+  $('toastUndo').hidden = !undo;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, undo ? 8000 : 4000);
+}
+function decide(ids, status, reason = '') {
+  const items = ids.map(find).filter(r => r && r.status === 'Pending');
+  if (!items.length) return;
+  items.forEach(r => { r.status = status; r.reason = reason; state.selected.delete(r.id); });
+  render();
+  if (document.activeElement === document.body) ($(`view-${items[0].id}`) || $('search')).focus({ preventScroll: true });
+  const what = items.length === 1 ? `${items[0].employee}’s ${money(items[0].amount)} request` : plural(items.length);
+  toast(`${status} ${what}`, () => {
+    items.forEach(r => { r.status = 'Pending'; r.reason = ''; });
+    render();
+  });
+}
+
+let rejecting = [];
+function askReject(ids) {
+  rejecting = ids;
+  const items = ids.map(find);
+  $('rejectTitle').textContent = items.length === 1 ? 'Reject request' : `Reject ${plural(items.length)}`;
+  $('rejectText').textContent = items.length === 1
+    ? `${items[0].employee}: ${items[0].description}, ${money(items[0].amount)}`
+    : `${money(sum(items))} in total. The same reason applies to each one.`;
+  $('rejectReason').value = '';
+  $('rejectSubmit').textContent = items.length === 1 ? 'Reject' : `Reject ${items.length}`;
+  $('rejectDialog').showModal();
+  $('rejectReason').focus();
+}
+
+let viewing = null;
+function openView(id) {
+  const r = find(id);
+  viewing = id;
+  $('viewBody').innerHTML = `
+    <div><div class="big-amount">${money(r.amount)}</div><p>${esc(r.description)}</p></div>
+    <dl class="facts">
+      <dt>Status</dt><dd><span class="badge ${r.status}">${r.status}</span></dd>
+      <dt>Employee</dt><dd>${esc(r.employee)}</dd>
+      <dt>Category</dt><dd>${esc(r.category)}</dd>
+      <dt>Submitted</dt><dd>${longDate(r.submitted)}</dd>
+      ${r.reason ? `<dt>Reason</dt><dd>${esc(r.reason)}</dd>` : ''}
+    </dl>`;
+  $('viewFoot').hidden = r.status !== 'Pending';
+  $('viewDialog').showModal();
+}
+
+// CSV
+function exportCsv(list) {
+  if (!list.length) return toast('Nothing to export');
+  const cell = v => {
+    let s = String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // keep spreadsheets from running it as a formula
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const lines = [['Employee', 'Description', 'Category', 'Amount', 'Submitted', 'Status', 'Reason'],
+    ...list.map(r => [r.employee, r.description, r.category, r.amount.toFixed(2), r.submitted, r.status, r.reason])];
+  const blob = new Blob(['\ufeff' + lines.map(l => l.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'expense-requests.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`Exported ${plural(list.length)}`);
+}
+
+// Events
+$('rows').addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const id = +btn.closest('tr').dataset.id;
+  if (btn.dataset.act === 'approve') decide([id], 'Approved');
+  if (btn.dataset.act === 'reject') askReject([id]);
+  if (btn.dataset.act === 'view') openView(id);
+});
+$('rows').addEventListener('change', e => {
+  const tr = e.target.closest('tr'), id = +tr.dataset.id;
+  e.target.checked ? state.selected.add(id) : state.selected.delete(id);
+  tr.classList.toggle('selected', e.target.checked);
+  renderSelection();
+});
+$('selectAll').addEventListener('change', e => {
+  state.selected = new Set(e.target.checked ? visible().map(r => r.id) : []);
+  render();
+});
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { state.status = b.dataset.status; render(); }
+});
+$('search').addEventListener('input', e => { state.search = e.target.value; render(); });
+$('category').addEventListener('change', e => { state.category = e.target.value; render(); });
+$('employee').addEventListener('change', e => { state.employee = e.target.value; render(); });
+document.querySelector('thead').addEventListener('click', e => {
+  const th = e.target.closest('button') && e.target.closest('th[data-sort]');
+  if (!th) return;
+  if (state.sort === th.dataset.sort) state.dir *= -1;
+  else { state.sort = th.dataset.sort; state.dir = -1; }
+  render();
+});
+function clearFilters() {
+  Object.assign(state, { status: 'All', search: '', category: '', employee: '' });
+  $('search').value = $('category').value = '';
+  render();
+}
+$('clearFilters').addEventListener('click', () => { clearFilters(); $('search').focus(); });
+
+const pendingSelected = () => selectedList().filter(r => r.status === 'Pending').map(r => r.id);
+$('bulkApprove').addEventListener('click', () => decide(pendingSelected(), 'Approved'));
+$('bulkReject').addEventListener('click', () => askReject(pendingSelected()));
+$('bulkExport').addEventListener('click', () => exportCsv(selectedList()));
+$('bulkClear').addEventListener('click', () => { state.selected.clear(); render(); $('search').focus({ preventScroll: true }); });
+$('exportBtn').addEventListener('click', () => exportCsv(visible()));
+
+$('viewApprove').addEventListener('click', () => { $('viewDialog').close(); decide([viewing], 'Approved'); });
+$('viewReject').addEventListener('click', () => { $('viewDialog').close(); askReject([viewing]); });
+$('rejectForm').addEventListener('submit', e => {
+  e.preventDefault();
+  $('rejectDialog').close();
+  decide(rejecting, 'Rejected', $('rejectReason').value.trim());
+});
+
+$('newBtn').addEventListener('click', () => { $('newForm').reset(); $('newDialog').showModal(); $('newForm').elements.employee.focus(); });
+$('newForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), employee = f.get('employee').trim(), description = f.get('description').trim();
+  for (const [name, value] of [['employee', employee], ['description', description]]) {
+    if (!value) { e.target.elements[name].value = ''; e.target.reportValidity(); return; }
+  }
+  requests.push({
+    id: Math.max(...requests.map(r => r.id)) + 1, employee, description, category: f.get('category'),
+    amount: Number(f.get('amount')), submitted: new Date().toISOString(), status: 'Pending', reason: '',
+  });
+  $('newDialog').close();
+  clearFilters();
+  toast(`Added ${employee}’s request`);
+});
+
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+  if (e.target.closest('[data-close]') || (e.target === d && d.id === 'viewDialog')) d.close();
+}));
+$('toastUndo').addEventListener('click', () => { $('toast').hidden = true; if (undo) undo(); undo = null; });
+$('menuBtn').addEventListener('click', () => {
+  $('menuBtn').setAttribute('aria-expanded', $('sidebar').classList.toggle('open'));
+});
+$('nav').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  e.preventDefault();
+  if ('stub' in a.dataset) toast(`${a.textContent.trim()} isn’t part of this demo`);
+});
+
+const options = CATEGORIES.map(c => `<option>${c}</option>`).join('');
+$('category').insertAdjacentHTML('beforeend', options);
+$('newCategory').insertAdjacentHTML('beforeend', options);
+render();
+</script>
+</body>
+</html>
