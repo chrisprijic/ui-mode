@@ -10,40 +10,69 @@ layout the [`skills` CLI](https://github.com/vercel-labs/skills) discovers.
 
 | Skill | What it does |
 |---|---|
-| [`ui-mode`](skills/ui-mode/README.md) | UI design mode: `/ui-mode build` designs and builds a UI in 12 checked steps; `/ui-mode review` audits a real UI and returns ranked findings with concrete fixes. |
+| [`ui-mode`](skills/ui-mode/README.md) | UI design mode: `/ui-mode build` designs and builds a UI in 13 checked steps; `/ui-mode review` audits a real UI and returns ranked findings with concrete fixes; `/ui-mode polish` cuts the noise from a working UI and re-measures its spacing. |
 
 ## Example
 
-An expense-approvals dashboard of the kind a model generates in one shot, run through
-`/ui-mode review` and then `/ui-mode build`. Everything in
-[`examples/expense-approvals`](examples/expense-approvals) is the skill's own output: the
-[review](examples/expense-approvals/review.md), the [build log](examples/expense-approvals/build.md)
-with dark-mode and 390 px shots, and both pages. The product, company, and people are fictional.
+One expense-approvals screen, taken through three stages. The product, company, and people are
+fictional, and every page, log, and screenshot for this run is in
+[`examples/expense-approvals`](examples/expense-approvals).
 
-| Before (Stock rung) | After (Contextual rung) |
+### 1. Create
+
+[`before/`](examples/expense-approvals/before/index.html) is the kind of page a model writes in one
+shot, without ui-mode.
+
+![Created: gradient header, emoji icons, four KPI cards, and a table with three solid buttons per row](examples/expense-approvals/shots/before-1440-light.png)
+
+### 2. Review and fix
+
+`/ui-mode review` found 65 of the 124 tells it had at the time and grouped them into
+[15 ranked findings](examples/expense-approvals/review.md). `/ui-mode build` then
+[fixed them](examples/expense-approvals/build.md).
+
+![Reviewed and fixed: a queue grouped by status beside a review panel with the receipt, the policy check, and one "Approve $47.93" button](examples/expense-approvals/shots/after-1440-light.png)
+
+| The review found | The fix |
 |---|---|
-| ![Before: gradient header, emoji icons, four KPI cards, and a table with three solid buttons per row](examples/expense-approvals/shots/before-1440-light.png) | ![After: a queue grouped by status beside a review panel with the receipt, the policy check, and one "Approve $47.93" button](examples/expense-approvals/shots/after-1440-light.png) |
+| The lead approves money without seeing a receipt, limit, or note | A review panel with all three |
+| "Reject all pending" rejects $4,112.93 across five people at once | Gone. Each return asks for a reason |
+| At 390 px the table runs off the edge | Stacked rows, with the panel as a sheet |
+| 19 solid buttons on the first screen, Reject as loud as Approve | One solid button, "Approve $47.93" |
+| White on the green Approve button is 2.28:1 | 5.20:1 |
 
-The review's verdict:
+An outside review then caught two bugs the self-review missed (focus escaping the mobile sheet, a
+dropped return message). Both are fixed and in the build log.
 
-> A generated-template approvals dashboard whose biggest problem is that the lead approves
-> money blind: no receipt, policy limit, or history is in view, Reject wears the brand's
-> primary color at equal weight to Approve, and the whole queue breaks at 390 px.
+### 3. Polish
 
-It found 65 of the 124 tells and grouped them into 15 ranked findings. The five High ones:
+Nothing was broken any more, but every row still wore a badge. `/ui-mode polish`
+[cut the noise and re-measured the spacing](examples/expense-approvals/polish.md) without removing a
+feature.
 
-| Finding | Principle |
-|---|---|
-| The lead approves money without the receipt, policy limit, note, or history; the per-row "View" does nothing | Decide |
-| "Reject all pending" rejects $4,112.93 across five people with one optional comment | Decide |
-| At 390 px the sidebar leaves 150 px for content and the table runs off the edge | Reality |
-| Reject is a solid brand-color fill equal to Approve; 19 solid buttons on the first screen | Emphasis |
-| White on the green Approve button is 2.28:1; footer text is 1.62:1 | Palette |
+![Polished: rows show only a date, status sits in the group headings, and one chip marks the request over policy](examples/expense-approvals/shots/polished-1440-light.png)
 
-Each finding names its tells and a fix in concrete values. The build fixed them and ran the
-review on its own output, which left five Low findings and no High or Medium. An outside
-review then caught two bugs the self-review missed (focus escaping the mobile sheet, a dropped
-return message); both are fixed, and the build log records them.
+| | Before polish | After |
+|---|---|---|
+| Chips | 13 | 1, on the request that's over policy |
+| Accent bars | 3 | 0 |
+| Status | a badge on every decided row | the group heading: "Returned", "Approved" |
+| Amounts | 53 px short of the list's right edge | lined up with the search field and "Export CSV" |
+| Groups | split by gray bands | split by 48 px of space |
+
+### Two models, same prompts
+
+Astra 6.3 and Opus 5.6 each took the same brief through all three stages. The first page in each strip
+is the model on its own, in one shot. The pages, reviews, and leftovers are in
+[`examples/expense-approvals-by-model`](examples/expense-approvals-by-model/README.md).
+
+Astra 6.3
+
+![Astra 6.3, from create to review to polish](examples/expense-approvals-by-model/shots/astra-6.3-stages-1440.png)
+
+Opus 5.6
+
+![Opus 5.6, from create to review to polish](examples/expense-approvals-by-model/shots/opus-5.6-stages-1440.png)
 
 ## Install
 
