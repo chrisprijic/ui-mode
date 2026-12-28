@@ -33,8 +33,8 @@ filter to "Accepted" and marked those rows with a small check.
 | Polish | [page](opus-5.6/3-polish/index.html) | [what it cut and measured](opus-5.6/3-polish/polish.md) |
 
 Its review caught a bulk total that included money already approved, Reject buttons cut off at 1024 px,
-and four menu items that went nowhere. After polish, status appears once per group, in the heading, and
-the pane says what approving does to that category's spend.
+and four menu items that went nowhere. The rebuilt pane also says what approving does to that category's
+spend. After polish, status appears once per group, in the heading.
 
 Two bugs are still there. Decisions are lost on reload, and keyboard focus is lost after an undo. The
 review also never listed the broken search in the first version, though the rebuild fixed it.
@@ -43,18 +43,21 @@ review also never listed the broken search in the first version, though the rebu
 
 ## Counts
 
-Create, then review, then polish. The first three rows count what's visible on the opening screen at
-1440 x 900.
+Create, then review, then polish. The first three rows count the screens in the 1440 px strips above,
+with all eight requests showing.
 
 | | Astra 6.3 | Opus 5.6 |
 |---|---|---|
-| Outlined boxes | 1, 3, 0 | 5, 3, 1 |
-| Divider lines | 66, 8, 2 | 68, 41, 1 |
-| Badges, pills, and initials | 28, 11, 0 | 36, 22, 0 |
+| Outlined boxes | 4, 3, 0 | 5, 3, 1 |
+| Divider lines | 10, 15, 2 | 12, 14, 1 |
+| Badges, pills, and initials | 25, 23, 0 | 22, 26, 0 |
 | Review findings | 10 (6 high, 4 medium) | 16 (5 high, 9 medium, 2 low) |
 
-On both polished pages, search, approve, undo, bulk approve, and export work. Nothing scrolls sideways
-from 320 to 1440 px, and no text is under 4.5:1.
+Review fixed what was wrong and left the clutter about where it was. Polish is what cleared it.
+
+On both polished pages, search, approve, undo, bulk approve, and export work, and no text is under 4.5:1.
+Astra's page never scrolls sideways from 320 to 1440 px. Opus's is 1 px too wide at 360 px, and up to
+16 px too wide in a desktop window of 360 to 375 px whose scrollbar takes up space.
 
 ## How it was run
 

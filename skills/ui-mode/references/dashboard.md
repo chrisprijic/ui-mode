@@ -54,7 +54,7 @@ An app is a container for the user's data and the work they do on it. Apps fail 
 Keep it calm and tied to state: optimistic removal, hover, status changes, toasts rising from the bottom. Charts are where motion can be richer, with hover values, a delta bubble, and dimming of the other series.
 
 ## Repairing a generated app (highest payoff first)
-1. Layout and cards, where generators are weakest. Restructure into tabs or two columns. In busy rows, move actions into a ⋯ menu, turn text chips into icons, and put the key metric on the right. Turn a sparse flyout into a modal with advanced options collapsed.
+1. Layout and cards, where generators are weakest. Restructure into tabs or two columns. In busy rows, move actions into a ⋯ menu, keep chips for the exceptions, and put the key metric on the right. Turn a sparse flyout into a modal with advanced options collapsed.
 2. Color. Neutralize backgrounds and icons on purpose, and let small charts and status carry the color.
 3. Repeats. Delete or merge KPI cards repeated across pages, and cards that show nothing.
 4. Billing: plans (`components.md` Pricing), billing email, payment method, usage.

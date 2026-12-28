@@ -31,7 +31,7 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 
 | # | Tell | Principle | Fix |
 |---|---|---|---|
-| T18 | Everything emphasized: bold everywhere, or a chip, bar, tint, or icon repeated on every item | Emphasis | Mark only the exceptions; name the normal state once, in a heading or column |
+| T18 | Everything emphasized: bold everywhere, or a chip, bar, tint, or status icon repeated on every item | Emphasis | Mark only the exceptions; name the normal state once, in a heading or column |
 | T19 | Hierarchy carried by size alone | Emphasis | Rank with weight and the `fg-1/2/3` tiers (`color.md` Neutrals) |
 | T20 | More than 5 font sizes on an app screen, or 6 on a marketing page | Type | Snap every size to the scale (`type.md` Scale) |
 | T21 | UI text under weight 400 | Emphasis | 400+; de-emphasize with `fg-2`/`fg-3` or a smaller size |
