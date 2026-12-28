@@ -1,6 +1,6 @@
 ---
 name: ui-mode
-description: UI design mode that sets the process and done bar for UI work. Use for /ui-mode build, /ui-mode review, or any request to make, restyle, polish, critique, or audit a UI.
+description: UI design mode that sets the process and done bar for UI work. Use for /ui-mode build, /ui-mode review, /ui-mode polish, or any request to make, restyle, polish, critique, or audit a UI.
 license: MIT
 ---
 
@@ -15,8 +15,9 @@ An interface built in this mode is decided throughout, with nothing added as dec
 ## Capabilities
 
 Pick the capability from the argument; without one, infer it from the request:
-- **build:** `/ui-mode build`, or a request to make, change, restyle, or polish UI. Follow `playbooks/build.md`.
+- **build:** `/ui-mode build`, or a request to make, change, or restyle UI. Follow `playbooks/build.md`.
 - **review:** `/ui-mode review`, or a request to critique, audit, or rate a UI, a screenshot, or a PR's UI. Follow `playbooks/review.md`.
+- **polish:** `/ui-mode polish`, or a request to polish, simplify, declutter, or tighten the spacing of a UI that already works. Follow `playbooks/polish.md`.
 
 Open a todo list whose first items are the playbook's steps, copied verbatim, before any task-specific items. A step you skip stays in the list as `skip: <reason>`.
 
@@ -49,7 +50,7 @@ Read a principle's leaf, `principles/<name>.md`, in full before applying it. Eac
 - **Emphasis.** More than one piece of content, a primary that won't stand out, or a noisy screen: **rank** everything, then quiet the neighbors.
 - **Subtract.** Clutter, or the urge to add: fewest elements, fewest lines, without cutting what the decision needs.
 - **Scan.** Lists, tables, cards, settings, dashboards: lock to **edges**, differentiate, let the data pick the form.
-- **Space.** Layout, padding, gaps, widths: spacing tokens, outer gaps ≥ 2× inner gaps, widths sized to content.
+- **Space.** Layout, padding, gaps, widths: spacing tokens, outer gaps ≥ 2× inner gaps, three gap sizes at most, widths sized to content.
 - **Type.** Fonts, sizes, line height and length, links, copy: a finite scale, ~66ch lines, baselines aligned.
 - **Palette.** Any color decision: **ramps** first in OKLCH, neutrals carry the UI, color carries meaning, contrast meets WCAG, dark mode is its own palette.
 - **Depth.** Shadows, elevation, inset controls, dark surfaces: one light source, five elevations.
@@ -88,7 +89,7 @@ Concrete values live here; judgment lives in the principles. Read the ones the c
 | `references/ai-products.md` | chat and prompt UIs, generation, prompting a model for UI |
 | `references/tells.md` | every review, and every build's self-review |
 
-Numbers in the references are working defaults. A repo's own tokens override them.
+Numbers in the references are working defaults. They assume a 16 px base. A repo's own tokens override them: take the nearest step on its scale, never the px value from here.
 
 ## Writing the reply
 

@@ -8,6 +8,7 @@ Use the fewest elements that make the point, without removing what the decision 
   - arrows that repeat a gesture
   - a second control doing the same job
   - cards that only hold a title
+  - boxes around the sections of a page, panel, or dialog, which is already a box
   - a second, competing call to action
   - decorative glow and multi-hue gradients
 - To separate things, try more space first, then a background shift, then a shadow, and a border last. Values: `references/layout.md` (Separation).

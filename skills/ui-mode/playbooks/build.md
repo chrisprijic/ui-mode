@@ -38,7 +38,9 @@ Each step names the principles it applies; read those leaves before the step.
     *Done when* each animation names what it explains and has a reduced-motion variant.
 11. **Verify on the surface** (**Reality**). Render and look at every viewport and theme from the non-negotiable. Stress it with the longest, emptiest, and ugliest real data, and walk the keyboard path.
     *Done when* you've seen every screen and state at each viewport and fixed what you saw.
-12. **Self-review.** Run `playbooks/review.md` on your own output, fix every High and Medium finding, and render again. From the final render, take the *after* shot matching each before shot: same screen, state, viewport, and theme.
+12. **Polish** (**Emphasis**, **Subtract**, **Space**). Run `playbooks/polish.md` on your own output from its Inventory step, using the step 11 renders as its before shots.
+    *Done when* every step in that playbook meets its own check.
+13. **Self-review.** Run `playbooks/review.md` on your own output, fix every High and Medium finding, and render again. From the final render, take the *after* shot matching each before shot: same screen, state, viewport, and theme.
     *Done when* no High or Medium finding is open and every before shot has its after shot.
 
 **Reply:**
@@ -46,5 +48,6 @@ Each step names the principles it applies; read those leaves before the step.
 - the before/after proof, or after shots alone for new UI
 - each principle that shaped a decision, and the choice it changed
 - what you rendered and looked at (viewports, themes, states)
+- what polish cut and moved
 - the self-review result and each key screen's rung
 - open calls, each with your recommendation

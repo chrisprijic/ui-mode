@@ -23,17 +23,20 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 | T15 | The objection that stalls the choice goes unanswered at the CTA | Decide | Answer it under the button: "Cancel before Jun 3, pay nothing" |
 | T16 | Free typing where choosing works (country, job role, recent payee) | Decide | Common options as taps or autocomplete, plus "Other" |
 | T17 | New and power users see the same home | Decide | Adapt home by stage: setup -> today -> stats |
+| T125 | Only a "View" link opens the row | Flow | The whole row opens it; checkboxes and row actions keep their own targets |
+| T126 | Slogans as headings or labels inside an app ("Sleep well tonight") | Opinion | Name the thing ("Backups") |
+| T130 | A detail page titled by an internal ID; system fields first; rows of "--" among real values | Decide | Use the name people know; lead with what they came for; fold the blanks (`components.md` Detail pages) |
 
 ## See
 
 | # | Tell | Principle | Fix |
 |---|---|---|---|
-| T18 | Everything emphasized: every chip colored, bold everywhere | Emphasis | Rank, then quiet the neighbors (`color.md` States) |
+| T18 | Everything emphasized: bold everywhere, or a chip, bar, tint, or status icon repeated on every item | Emphasis | Mark only the exceptions; name the normal state once, in a heading or column |
 | T19 | Hierarchy carried by size alone | Emphasis | Rank with weight and the `fg-1/2/3` tiers (`color.md` Neutrals) |
 | T20 | More than 5 font sizes on an app screen, or 6 on a marketing page | Type | Snap every size to the scale (`type.md` Scale) |
 | T21 | UI text under weight 400 | Emphasis | 400+; de-emphasize with `fg-2`/`fg-3` or a smaller size |
 | T22 | Bold heading above a washed-out paragraph | Emphasis | Size carries the heading; paragraph at `fg-1` |
-| T23 | `Label: value` pairs everywhere | Emphasis | Format values to explain themselves, or fold the label into the value ("Due Fri") |
+| T23 | `Label: value` pairs everywhere; the same labels repeated on every record in a list | Emphasis | Format values to explain themselves, fold the label into the value ("Due Fri"), or say each label once as a column header |
 | T24 | Several solid buttons in one view | Emphasis | One primary; secondary outline or tint; tertiary text (`components.md` Buttons) |
 | T25 | A destructive action styled solid, or equal to the main action | Emphasis | Red text or outline, set apart; solid red only on its confirm step |
 | T26 | Solid icons louder than the text beside them | Emphasis | Icons at `fg-2` (`imagery.md` Icons) |
@@ -48,14 +51,14 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 | T35 | Destructive action in the brand color | Palette | Red ramp, always |
 | T36 | Dark mode made by inverting light mode | Palette | Separate dark palette (`color.md` Dark mode) |
 | T37 | Colored icons throughout navigation | Palette | Neutral icons; color only for active or status |
-| T38 | Borders around everything; boxes inside boxes | Subtract | Separate with space, then a background step (`layout.md` Separation) |
-| T39 | Labels the layout already implies | Subtract | Remove them |
+| T38 | Borders around everything; boxes inside boxes; every section of a panel in its own card | Subtract | Separate with a heading and space, then a background step (`layout.md` Separation) |
+| T39 | Labels the layout already implies; helper text that repeats the label, title, or button | Subtract | Remove them; keep text that helps the user choose |
 | T40 | Glow, multi-hue gradients, decorative shadows | Subtract | One hue or none; elevation tokens only |
 | T41 | Cards that do nothing; the same KPI cards repeated across pages | Subtract | Delete or merge; pick a better visualization |
 | T42 | Too many options (5+ plans, 6+ tabs) | Subtract | 3-4 plans; ≤5 tabs |
 | T43 | Numbers left-aligned in tables or stats | Scan | Right-align with `tabular-nums` |
 | T44 | A centered block longer than ~3 lines | Scan | Left-align it, or cut it to ≤3 short lines |
-| T45 | Fixed value sets as plain text; people as name strings | Scan | Chips; avatars |
+| T45 | An exception (overdue, failed, over limit) that looks like every other row; people as name strings | Scan | A chip on the exception; avatars |
 | T46 | Dense content left undifferentiated | Scan | Avatars, chips, icons, grouping before more whitespace |
 | T47 | Raw data formats (ISO timestamps, `1204.5`, unbounded strings) | Scan | Relative dates, units, currency formatting, truncation with full value on hover |
 | T48 | A label equally far from two inputs | Space | Outer gap ≥ 2× inner gap (`layout.md` Spacing) |
@@ -83,6 +86,9 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 | T70 | Tab bar holds Help, Logout, Back, or a logo; a raised "+" for a rare action | Opinion | Top-level destinations only; inline create only when it's the top job |
 | T71 | Tab bar blends into the content above it | Depth | Hairline border, tinted fill, or soft upward shadow |
 | T72 | Rating far from the product name; price below the fold | Scan | Rating beside the title; price near the top (`processes.md` Selling) |
+| T127 | Near-miss edges: headings, text, numbers, or buttons that belong together but start or end 1 px to `space-2` apart | Space | One shared x; align unfilled buttons by their label or icon |
+| T131 | A section heading smaller, lighter, or grayer than the headings inside it | Emphasis | Make it at least as strong as what it contains |
+| T132 | A wide field list with labels at one edge and values at the other, so the eye loses the row | Scan | One value column just past the longest common label; settings rows and receipts are fine as they are (`components.md` Detail pages) |
 
 ## Behave
 
@@ -94,7 +100,7 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 | T76 | Empty states that are blank or say "No data" | Silence | What will appear here, why it helps, one action (`components.md` Empty states) |
 | T77 | Actions with no feedback (copy, save, shortcut, toggle) | Silence | A visible change within 100ms (`interaction-motion.md` Feedback) |
 | T78 | Confirm dialog on a routine, reversible action | Silence | Act, then an undo toast; confirm only the irreversible (`interaction-motion.md` Undo) |
-| T79 | A frozen spinner or dead screen while waiting | Silence | Optimistic update, streaming, or a skeleton that matches the layout |
+| T79 | A frozen spinner or dead screen while waiting; one skeleton replaced by a different one | Silence | Optimistic update, streaming, or one skeleton that matches the layout |
 | T80 | Errors that only turn a border red, or that clear the user's input | Silence | Message under the field: what happened and how to fix; keep the input |
 | T81 | Dead controls: a button with no handler or link | Silence | Wire it or remove it |
 | T82 | An edit or settings form that opens blank instead of showing saved values | Silence | Prefill current values (`components.md` Forms) |
@@ -117,6 +123,8 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 | T99 | Blank panel when search gets focus | Silence | Recent, popular, and suggested items |
 | T100 | Process status as a data dump | Silence | Status and time first, whose turn it is, the people, a stage timeline (`processes.md` After the commit) |
 | T101 | Draft and live look the same | Silence | State badge on the object; "Unpublished changes" while editing something live |
+| T128 | A modal opened from a modal | Sequence | Do it inline, or make the flow a page (`components.md` Overlays) |
+| T129 | Late content pushes controls away from the pointer | Silence | Reserve its space (`interaction-motion.md` Feedback) |
 
 ## Ground
 
@@ -127,7 +135,7 @@ A **tell** is a visible symptom of a UI nobody decided. This is the checklist fo
 | T104 | Stock or placeholder imagery; the product shown tiny or not at all | Reality | Real product, cropped to the part that matters |
 | T105 | Text across an image's focal point; contrast that varies across the image | Reality | Move the text; scrim or gradient (`imagery.md` Text on images) |
 | T106 | Small icons scaled up; full screenshots shrunk to illegibility | Reality | Icon in a tinted shape; crop or simplify the screenshot |
-| T107 | Chart without axes or gridlines; smoothed curves; latest point faded; rounded bar tops | Reality | `components.md` Charts |
+| T107 | Marks that don't match their numbers; chart without axes or gridlines; smoothed curves; latest point faded; rounded bar tops | Reality | `components.md` Charts |
 | T108 | Domain nonsense (a "Withdraw" button on a gift card) | Reality | Check what the real object can do |
 | T109 | Designed on a canvas taller than the real viewport | Reality | Judge the first screen at 1440×900 |
 | T110 | Touch targets under 44pt; key mobile actions at the top | Reality | 44pt+; primary action in thumb reach |

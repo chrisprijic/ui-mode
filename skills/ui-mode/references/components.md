@@ -17,6 +17,7 @@ Specs for common components. Tokens come from `color.md`, `type.md`, `layout.md`
 - Focus ring: `:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 2px; }` (400 in dark mode), ≥ 3:1 against neighbors. Every focusable element shows it.
 - Validate on blur, then live once a field has errored. An error shows a danger border, an icon, and text under the field saying how to fix it. Keep the user's input. Long forms add a summary at the top linking to each error.
 - Warnings (soft issues) use the warning ramp and never block submit.
+- Fields people can't change are plain text, placed after the ones they can.
 - Edit forms open filled. Settings and edit screens show the current saved values, and Save stays quiet until something changes.
 - Every input has a programmatic label (`<label for>`), required fields are marked in text, not only color, and `autocomplete`, `inputmode`, and `type` match the data.
 - The sign-up screen says "Create account" in its heading so it isn't mistaken for sign-in, and links to the other. Onboarding has an exit to sign-in for people who land there by mistake.
@@ -38,7 +39,7 @@ Pick the control by how the user knows the value and how often they enter it. Do
 | knowing something other than what's asked | down payment and monthly budget, not "max price" | ask for what they know, compute the rest, show the result |
 
 ## Chips
-- Chips are for fixed value sets: status, role, category, tag. They can be swapped inline (click to change) instead of through a buried menu.
+- Chips are for exceptions ("Overdue"), tags, and values people change in place (click to change, instead of a buried menu). A status or category most rows share is plain text, or one group heading ("Approved").
 - Size: 20-24px tall, vertical padding 1/4 to 1/2 of horizontal (`2-4px` × `8px`), `text-xs`/`text-sm` at 500, `radius-full` or `radius-sm`. Always shorter than buttons. Too small reads broken; too big reads clickable.
 - Use color only where it means something. Status chips take semantic tints (50/100 background, 800 text); categorical chips stay neutral unless the category is the information. Never use the primary CTA color.
 
@@ -56,7 +57,7 @@ Pick the control by how the user knows the value and how often they enter it. Do
 ## Tables
 - Separate rows by spacing first, then a `border` hairline, then zebra fill.
 - Align text to the start and numbers to the end with `tabular-nums`, so place values line up. Use one date format.
-- Values explain themselves: relative dates ("2 h ago", full timestamp on hover), units on the header, people as avatar + name, status as chips.
+- Values explain themselves: relative dates ("2 h ago", full timestamp on hover), units on the header, people as avatar + name, a chip on the exceptions.
 - Truncate long text to protect other columns; shade inactive or archived rows to `fg-3`.
 - Search, filter, and sort turn a table into a tool; multi-select reveals a bulk-action bar.
 - Secondary actions (copy, edit, remove) appear on hover, each with a tooltip and an accessible name, and are reachable by keyboard.
@@ -64,6 +65,13 @@ Pick the control by how the user knows the value and how often they enter it. Do
 - Events over time go on a timeline. A timestamp column makes people hunt.
 - When no layout fits everyone, let users choose the view: cards to browse, a compact list to compare.
 - Category grids use solid, softly tinted tiles with isolated images in one style.
+
+## Detail pages
+For a page or panel about one thing: an order, a product, a person, a file.
+- Title it with the name people use for it, not its internal ID or the name of its list.
+- Put what people came for first. Fields the system sets (ID, created by) go last, in their own group.
+- Fold empty fields behind a count ("8 empty fields"). Keep a blank in view when its being empty is the news, or when the user chose to show it.
+- Show label and value pairs one way across the page. In a wide list, start the values in one column just past the longest common label. In a narrow list, a settings screen, or a receipt, values can sit at the end edge.
 
 ## Filters
 Requirements are soft: a buyer who asked for under 60,000 miles will look at 62,000 for a better car. Filters should show what loosening or tightening each requirement does.
@@ -80,6 +88,7 @@ Requirements are soft: a buyer who asked for under 60,000 miles will look at 62,
 - Make it readable first: labeled axes, light gridlines, a headline value with its change ("$48.2k, +12% vs last month"), and a range selector (segments when space allows, a menu when tight).
 - Draw straight segments between points so values are exact, and keep the latest point at full strength instead of fading it.
 - Bars get square value ends, since rounding hides where the value stops. One bar per period; two-sided bars for in/out data.
+- In a funnel, every step counts the same thing (people, not people then emails) and shows the share kept from the step before, since late steps are too small to compare as bars.
 - Show the previous period as a `fg-3` line with a compare toggle, and use a legend or direct labels.
 - On hover, show a crosshair with exact value and change and dim the other series. This is where app motion can show some character.
 - Logos or favicons on bar labels help when the series are brands.
@@ -93,7 +102,7 @@ Pick the container by how much context the task needs:
 |---|---|---|
 | Tooltip | naming an icon, a short hint | 500ms first delay, instant on neighbors for 1.5s; also on keyboard focus |
 | Popover | small, non-blocking context (share, display options) | dismiss on outside click with no loss; primary control at the top |
-| Modal | a focused task while staying on the page (create, edit) | blocks the page; traps focus, Esc closes; confirm completion with a toast. A sparse side flyout should become a modal |
+| Modal | a focused task while staying on the page (create, edit) | blocks the page; traps focus, Esc closes; confirm completion with a toast. One at a time: a subtask happens inline (a people picker in the Guests field), or the whole flow becomes a page. A sparse side flyout should become a modal |
 | Toast | result, warning, undo | `dur-3`, bottom or top-center, 4-6s (longer with an action), never covers the primary action |
 | Bottom sheet (mobile) | doing something without leaving context | any height; title, optional search, confirm and close; swipe down to dismiss |
 | Page | large or permanent context | always a back button or breadcrumb |
@@ -155,7 +164,7 @@ Pick the container by how much context the task needs:
   - testimonial quotes with large, colored quote marks as a graphic element
   - links with custom underlines (offset, thicker on hover)
   - checkboxes and radios with the brand color via `accent-color` or custom controls
-- Accent bars add color without adding elements: a 3-4px top border on a featured card, a start-edge bar on the active nav item, a side stripe on an alert, a short bar under a section heading, a thin strip across the top of the app.
+- Accent bars point at one thing per area: a 3-4px start-edge bar on the active nav item, the selected row, or the alert that needs action, or a top border on the featured card.
 - Background texture comes from alternating section bands, a one-hue gradient, or low-opacity patterns and simple shapes. Decoration stays behind the content.
 - Make stock components richer:
   - menus with sections, icons, descriptions, and shortcuts

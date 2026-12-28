@@ -2,7 +2,7 @@
 
 Design for real content, real screens, real hands, and the real domain.
 
-- Design with real, ugly data: the longest name, the empty field, the seven-digit number, the translation that runs 40% longer. Truncate with a way to see the full value.
+- Design with real, ugly data: the longest name, the empty field, the seven-digit number, the translation that runs 40% longer. Compare a typical item, a sparse one, and a long one. Truncate with a way to see the full value.
 - Contain user uploads in fixed aspect-ratio frames with `object-fit: cover`, a hairline inner ring so an image whose background matches the page still has an edge, and a fallback (initials, a placeholder) for missing images. Values: `references/imagery.md` (Uploads).
 - Use the real images. Design with the photos and product screenshots you'll ship; a placeholder shapes the design around the wrong picture. For software, show the product itself, cropped to the part that matters.
 - Text over images keeps its contrast everywhere under the text, through a gradient scrim, a darker or desaturated image, a tinted overlay, or a soft glow, with the text kept off the focal point. Test on the brightest, darkest, and busiest image in the set. Values: `references/imagery.md` (Text on images).

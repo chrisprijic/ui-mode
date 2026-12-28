@@ -5,7 +5,7 @@ Disclose progressively. Put each thing where its frequency and importance earn i
 - Place each action on a visibility ladder, from most to least visible: labeled button -> icon button -> revealed on hover, focus, or swipe -> inside a menu or popover. Place by how often it's used, how much it matters, and how much room there is. Values: `references/interaction-motion.md` (Disclosure).
 - Match the container to the task's weight:
   - popover: light and non-blocking
-  - modal: a focused task that keeps the page's context
+  - modal: a focused task that keeps the page's context, one at a time
   - toast: status or undo
   - sheet: a mobile task without leaving context
   - page: large or lasting work

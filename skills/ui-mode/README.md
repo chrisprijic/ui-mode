@@ -1,13 +1,14 @@
 # ui-mode
 
-A UI design mode for agents. It sets the process and the done bar for building and reviewing interfaces.
+A UI design mode for agents. It sets the process and the done bar for building, reviewing, and polishing interfaces.
 
 **Status:** in active development, not yet stable. Principles, token values, tell IDs, and playbook steps can change without notice.
 
 | Capability | Trigger | What it does |
 |---|---|---|
-| Build | `/ui-mode build` | Designs and builds a UI in 12 steps, each with a "done when" check. It screenshots the existing UI first so the reply carries before/after proof, and ends by reviewing its own output. |
-| Review | `/ui-mode review` | Captures the real UI, sweeps it against ~120 tells, places each key screen on a four-rung quality ladder (Stock -> Systematic -> Contextual -> Anticipatory), and returns findings ranked by severity, each with a fix in concrete values. |
+| Build | `/ui-mode build` | Designs and builds a UI in 13 steps, each with a "done when" check. It screenshots the existing UI first so the reply carries before/after proof, and ends by polishing and reviewing its own output. |
+| Review | `/ui-mode review` | Captures the real UI, sweeps it against ~130 tells, places each key screen on a four-rung quality ladder (Stock -> Systematic -> Contextual -> Anticipatory), and returns findings ranked by severity, each with a fix in concrete values. |
+| Polish | `/ui-mode polish` | Takes a UI that already works, counts everything asking for attention, picks one focus per area, puts the content in order, cuts the rest, then re-measures spacing and alignment. Features stay; it only suggests removing them. |
 
 ## How it's organized
 
@@ -16,8 +17,9 @@ A UI design mode for agents. It sets the process and the done bar for building a
 ```
 ui-mode/
   SKILL.md               router: capabilities, non-negotiables, principle index
-  playbooks/build.md     12 steps, each with its "done when" check
+  playbooks/build.md     13 steps, each with its "done when" check
   playbooks/review.md    capture, load, sweep, findings, rank, deliver; quality ladder
+  playbooks/polish.md    capture, inventory, content, cut, layout, compare
   principles/*.md        21 principles: rules, a check, and pointers to values
   references/*.md        tokens and specs: color, type, layout, depth, imagery,
                          components, interaction-motion, landing, dashboard,
