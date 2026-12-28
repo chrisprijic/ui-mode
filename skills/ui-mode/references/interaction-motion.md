@@ -14,7 +14,7 @@ Every action changes something the user can see. An unchanged screen reads as a 
 
 - Confirm small actions in place. "Copy link" swaps its icon for a check and shows a `Copied` chip for ~1.5s; "Save" fills the bookmark icon and bumps a count on the Saved tab.
 - Keyboard shortcuts get the same response as clicks: the affected element flashes, moves, or changes state, and the shortcut's key hint pulses.
-- Skeletons match the final layout so content drops in without shifting. Shimmer at most once per 1.5s.
+- Use one skeleton, shaped like the final layout, from request to content. Anything that arrives late (images, banners, counts) has its space reserved, so nothing on screen moves. Shimmer at most once per 1.5s.
 - Make the UI optimistic. Apply the change locally, sync in the background, and roll back with an error toast that offers Retry when the server refuses.
 - When a button is slow, switch its label on press to a progress verb ("Saving…"), keep the width fixed, and block a double submit.
 

@@ -5,6 +5,7 @@ ui-mode is original writing: its wording, tokens, checklists, and ladder are its
 - *Refactoring UI* by Adam Wathan and Steve Schoger ([refactoringui.com](https://refactoringui.com/)), a book on practical visual design for developers.
 - Kole Jain ([YouTube](https://www.youtube.com/@kolejain)), videos on product UI, flows, and interaction detail.
 - uxpeak ([YouTube](https://www.youtube.com/@uxpeak)), videos on decision-focused UX and redesign case studies.
+- gokhan ([@gkurttech](https://x.com/gkurttech/status/2136014514784989589)), "How to unslop your UI, part 1", a short video on what makes generated interfaces look generated.
 
 Public principles and standards used by name: Fitts's, Hick's, Jakob's, and Tesler's laws; the goal-gradient, IKEA, reciprocity, loss-aversion, and anchoring effects; WCAG 2.2; Apple's Human Interface Guidelines and Material Design target sizes; and the 0.1 s / 1 s / 10 s response-time limits.
 

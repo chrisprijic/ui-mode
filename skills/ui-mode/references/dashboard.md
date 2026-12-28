@@ -28,7 +28,7 @@ An app is a container for the user's data and the work they do on it. Apps fail 
 - Nearly every app screen, dense settings included, is built from four blocks: lists/tables, cards, inputs, and tabs.
 
 ## Let the data shape the screen
-- Fixed value sets become chips. Numbers are right-aligned with tabular numerals. Long text truncates with a full-value tooltip. Inactive rows are muted.
+- Exceptions get chips; a status most rows share is plain text or a group heading. Numbers are right-aligned with tabular numerals. Long text truncates with a full-value tooltip. Inactive rows are muted.
 - People get avatars. Events over time get a timeline in a side panel or a wide column.
 - A time series gets a summary chart instead of a timestamp column to scan.
 - Give flat data a shape: in/out money as bars above and below a zero line, regional data as a shaded map, a row of percentage KPIs as small rings.

@@ -7,7 +7,7 @@ Find what a user would trip on and what makes the UI look undecided. Every findi
 2. **Load.** Read `references/tells.md`, the reference for the surface, and every leaf in `principles/`; the sweep covers all four groups.
    *Done when* `tells.md`, the surface reference, and all 21 leaves are read.
 3. **Sweep.** Make four passes in order, **Think**, **See**, **Behave**, **Ground**, following the groups in `tells.md`. Read every row and mark each **tell** **hit** or **clear** by its ID. A row that bundles symptoms is a hit if any one applies; cover each symptom in the fix. Place each key screen on the quality ladder below.
-   *Done when* all rows T1-T124 are marked and each key screen has a **rung**.
+   *Done when* all rows T1-T132 are marked and each key screen has a **rung**.
 4. **Write findings.** Each hit records:
    - where: screen and element, plus `file:line` when you have code
    - tell: the tell ID(s) it hits (T-numbers from `tells.md`)
@@ -24,7 +24,7 @@ Find what a user would trip on and what makes the UI look undecided. Every findi
    *Done when* every hit has all its fields.
 5. **Rank by payoff.** High first. Within a severity: structure (layout, cards, hierarchy), then color, then states and feedback, then polish. Merge duplicates into one finding listing every location.
    *Done when* the list is ordered and deduplicated.
-6. **Deliver.** Report the findings. When asked to fix them, fix from the top down, then repeat step 1 on the result.
+6. **Deliver.** Report the findings. When asked to fix them, fix from the top down, then repeat step 1 on the result. When only noise and spacing are left, continue with `playbooks/polish.md`.
    *Done when* the report is delivered; when fixing, once fresh captures show the fixes, paired with their step-1 captures as before/after proof.
 
 ## Quality ladder
@@ -47,7 +47,7 @@ For each key screen, the top finding names the change that lifts it one rung. Su
 
    On conversion surfaces, add a **Metric** column.
 
-3. Sweep: `Hits: T4, T17, ...` listing every hit ID, then `Clear: all other rows of T1-T124`. Every hit ID appears in some finding.
+3. Sweep: `Hits: T4, T17, ...` listing every hit ID, then `Clear: all other rows of T1-T132`. Every hit ID appears in some finding.
 4. Passed: the principle groups that came back clear.
 5. Not checked: for example dark mode, real data, a mobile viewport, screen reader. State plainly whether the review was code-only.
 6. Before/after proof, when you fixed findings.

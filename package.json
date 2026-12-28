@@ -1,7 +1,7 @@
 {
   "name": "ui-mode",
   "private": true,
-  "description": "Agent skills for UI work: ui-mode build and review",
+  "description": "Agent skills for UI work: ui-mode build, review, and polish",
   "license": "MIT",
   "type": "module",
   "engines": {

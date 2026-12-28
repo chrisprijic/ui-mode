@@ -28,7 +28,7 @@ AI products have converged on a shared look. Much of it is worth keeping, becaus
 Use these when you prompt for UI, and as a checklist when reviewing generated UI.
 - Say it's a design and name the output format (HTML/CSS, a React component, a frame for import).
 - State the purpose and the user: what the screen is for and the task it supports (`an expense tracker where a team lead approves reimbursements`).
-- Name the parts: `a left sidebar with icons and labels`, `a table of requests with status chips`, `a detail drawer`.
+- Name the parts: `a left sidebar with icons and labels`, `a table of requests with the overdue ones flagged`, `a detail drawer`.
 - Require an icon library by name; without one, models fall back to emoji.
 - Give clean references, such as shipped products and calm, realistic sites. Dense gallery shots lose their small details in the model's reading.
 - Choose fonts, alignment, and color yourself after generation. Treat the model's palette and layout as a draft to rework.
